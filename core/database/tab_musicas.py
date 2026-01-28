@@ -24,7 +24,7 @@ class TabelaMusicas:
         """)
         self.conn.commit()
 
-    def create(self, nome, artista, duracao, caminho, bpm, tom, status, brilho, pontos_onda):
+    def create_music(self, nome, artista, duracao, caminho, bpm, tom, status, brilho, pontos_onda):
         pontos_json = json.dumps(pontos_onda)
         sql = """
         INSERT INTO tab_musicas (nome, artista, duracao, caminho, bpm, tom_musical, status, brilho_espectral, pontos_onda)
@@ -34,7 +34,7 @@ class TabelaMusicas:
         self.conn.commit()
         return self.cursor.lastrowid
 
-    def read_all(self):
+    def read_all_music(self):
         self.cursor.execute("SELECT * FROM tab_musicas")
         rows = self.cursor.fetchall()
         resultado = []
@@ -57,11 +57,23 @@ class TabelaMusicas:
             resultado.append(musica)
         return resultado
 
-    def update(self, id_musica, novo_bpm, novo_tom):
+    def get_id_by_name(self, nome):
+        """
+        Busca o ID de uma música pelo nome.
+        Retorna o ID da primeira ocorrência encontrada ou None se não existir.
+        """
+        sql = "SELECT id_musica FROM tab_musicas WHERE nome = ?"
+        self.cursor.execute(sql, (nome,))
+        resultado = self.cursor.fetchone()
+        if resultado:
+            return resultado[0]
+        return None
+
+    def update_music(self, id_musica, novo_bpm, novo_tom):
         sql = "UPDATE tab_musicas SET bpm = ?, tom_musical = ? WHERE id_musica = ?"
         self.cursor.execute(sql, (novo_bpm, novo_tom, id_musica))
         self.conn.commit()
 
-    def delete(self, id_musica):
+    def delete_music(self, id_musica):
         self.cursor.execute("DELETE FROM tab_musicas WHERE id_musica = ?", (id_musica,))
         self.conn.commit()

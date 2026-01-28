@@ -1,8 +1,8 @@
 import sqlite3
-from tab_musicas import TabelaMusicas
-from tab_colecoes import TabelaColecoes
-from tab_rel_musicas_colecoes import TabelaRelacMusicasColecoes
-from tab_registro_reproducao import TabelaRegistro
+from .tab_musicas import TabelaMusicas
+from .tab_colecoes import TabelaColecoes
+from .tab_rel_musicas_colecoes import TabelaRelacMusicasColecoes
+from .tab_registro_reproducao import TabelaRegistro
 
 class MelopeDB:
     def __init__(self, db_name="melope.db"):
